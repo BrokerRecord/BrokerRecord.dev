@@ -64,19 +64,19 @@ export const hubs: Hub[] = [
       "Classification and regression models, computer vision and deep learning, with a focus on validation and on the limits of each model."
     ),
     cases: ["titanic-survival", "world-happiness", "robotics-vision"],
-    related: ["mri-denoising", "customer-intelligence"],
+    related: ["mri-reconstruction", "mri-denoising", "customer-intelligence"],
     business: false,
   },
   {
     id: "medical-imaging",
     short: b("Imagerie médicale", "Medical imaging"),
     title: b("Imagerie médicale", "Medical imaging"),
-    tagline: b("IRM · Débruitage · BM3D · DnCNN", "MRI · Denoising · BM3D · DnCNN"),
+    tagline: b("IRM · Reconstruction · Débruitage · PyTorch", "MRI · Reconstruction · Denoising · PyTorch"),
     intro: b(
-      "Travaux de recherche sur la qualité des images IRM, menés pendant mon stage de fin d’études au département de mathématiques de POSTECH (Corée du Sud).",
-      "Research on MRI image quality, carried out during my final-year internship in the mathematics department at POSTECH (South Korea)."
+      "Deux projets sur la qualité des images IRM : la reconstruction d’examens accélérés à partir de données fastMRI, et le débruitage d’images mené pendant mon stage de fin d’études au département de mathématiques de POSTECH (Corée du Sud).",
+      "Two projects on MRI image quality: reconstructing accelerated scans from fastMRI data, and image denoising carried out during my final-year internship in the mathematics department at POSTECH (South Korea)."
     ),
-    cases: ["mri-denoising"],
+    cases: ["mri-reconstruction", "mri-denoising"],
     related: ["fourier-series"],
     business: false,
   },
@@ -591,6 +591,106 @@ summary(lin); summary(quad)`,
       b("Explorer des architectures plus récentes et l’apprentissage auto-supervisé.", "Explore newer architectures and self-supervised learning."),
     ],
     impl: { note: b("Code réalisé dans le cadre du stage au département de mathématiques de POSTECH ; non public.", "Code written during the internship at POSTECH’s mathematics department; not public.") },
+  },
+
+  {
+    slug: "mri-reconstruction",
+    hub: "medical-imaging",
+    year: "2026",
+    title: b("Reconstruction IRM accélérée : optimisation vs deep learning", "Accelerated MRI reconstruction: optimisation vs deep learning"),
+    kicker: b("Problèmes inverses · PyTorch · fastMRI", "Inverse problems · PyTorch · fastMRI"),
+    summary: b(
+      "Reconstruire des IRM du genou à partir de 4× moins de données : comparaison rigoureuse d’une méthode d’acquisition compressée (TV-FISTA), d’un U-Net et d’un réseau déplié qui intègre la physique de l’acquisition. Le réseau déplié gagne, avec 2,7× moins de paramètres.",
+      "Reconstructing knee MRI from 4× less data: a rigorous comparison of a compressed-sensing method (TV-FISTA), a U-Net and an unrolled network that builds in the acquisition physics. The unrolled network wins, with 2.7× fewer parameters."
+    ),
+    cover: "mrirecon_comparison_2.jpg",
+    github: "https://github.com/BrokerRecord/mri-reconstruction",
+    stack: ["Python", "PyTorch", "NumPy", "FFT", "FISTA", "U-Net", "Unrolled network", "pytest"],
+    kpis: [
+      { v: "31,76 dB", l: b("PSNR du réseau déplié (SSIM 0,721)", "unrolled network PSNR (SSIM 0.721)") },
+      { v: "+2,6 dB", l: b("par rapport au zero-filling", "over zero-filling") },
+      { v: "2,7×", l: b("moins de paramètres que le U-Net", "fewer parameters than the U-Net") },
+      { v: "1 048", l: b("coupes de test (30 volumes)", "test slices (30 volumes)") },
+    ],
+    problem: b(
+      "Un examen IRM est long parce que le scanner mesure l’image ligne par ligne dans l’espace de Fourier (k-space). N’acquérir qu’une ligne sur quatre divise le temps d’examen par 4, mais rend le problème mal posé : une simple FFT inverse produit des artefacts de repliement. La question : quelle approche reconstruit le mieux l’image, une méthode d’optimisation classique, un réseau de neurones générique, ou un réseau qui intègre la physique de l’acquisition ?",
+      "An MRI scan is slow because the scanner measures the image line by line in Fourier space (k-space). Acquiring only one line in four cuts scan time by 4, but makes the problem ill-posed: a plain inverse FFT produces aliasing artefacts. The question: which approach reconstructs the image best, a classical optimisation method, a generic neural network, or a network that builds in the acquisition physics?"
+    ),
+    questions: [
+      b("Le deep learning fait-il vraiment mieux qu’une méthode d’acquisition compressée bien réglée ?", "Does deep learning really beat a well-tuned compressed-sensing method?"),
+      b("Intégrer le modèle physique y = MFx + ε dans le réseau rend-il l’apprentissage plus efficace ?", "Does building the physical model y = MFx + ε into the network make learning more efficient?"),
+      b("Quel compromis entre qualité, nombre de paramètres et temps de calcul ?", "What is the trade-off between quality, parameter count and compute time?"),
+    ],
+    dataset: {
+      source: b("fastMRI (NYU Langone), genou, simple bobine : publication de validation (knee_singlecoil_val, 14,9 Go).", "fastMRI (NYU Langone), single-coil knee: validation release (knee_singlecoil_val, 14.9 GB)."),
+      size: b("199 volumes, répartis par patient en 139 entraînement / 30 validation / 30 test ; 1 048 coupes de test.", "199 volumes, split by patient into 139 train / 30 validation / 30 test; 1,048 test slices."),
+      structure: b("k-space complexe par coupe (fichiers HDF5) et image de référence 320 × 320 ; masque cartésien aléatoire 4× avec 8 % du centre entièrement échantillonné.", "Complex k-space per slice (HDF5 files) and a 320 × 320 reference image; random 4× Cartesian mask with 8% of the centre fully sampled."),
+      limits: b(
+        "139 volumes d’entraînement (contre ~970 pour la référence officielle) : scores absolus inférieurs aux baselines publiées. Un seul facteur d’accélération et un seul entraînement par modèle. Les références « fat-suppressed » sont bruitées, ce qui pénalise PSNR et SSIM.",
+        "139 training volumes (vs ~970 for the official baseline): absolute scores are below published baselines. One acceleration factor and one training run per model. Fat-suppressed references are noisy, which penalises PSNR and SSIM."
+      ),
+    },
+    method: [
+      { t: b("Opérateurs et masques", "Operators and masks"), d: b("FFT 2D centrées et orthonormées, opérateurs direct A = MF et adjoint vérifiés par tests unitaires ; masques cartésiens aléatoires ou équidistants.", "Centred orthonormal 2D FFTs, forward A = MF and adjoint operators checked by unit tests; random or equispaced Cartesian masks.") },
+      { t: b("Zero-filling et TV-FISTA", "Zero-filling and TV-FISTA"), d: b("Moindres carrés régularisés par variation totale, résolus par FISTA (pas exact de 1) ; opérateur proximal de la TV calculé par Fast Gradient Projection sur le dual, avec démarrage à chaud. λ choisi sur la validation uniquement.", "Total-variation regularised least squares solved with FISTA (exact step size of 1); TV proximal operator computed by Fast Gradient Projection on the dual, warm-started. λ chosen on validation only.") },
+      { t: b("U-Net", "U-Net"), d: b("U-Net de référence fastMRI (4 niveaux, 32 canaux, 7,76 M paramètres) qui apprend à retirer les artefacts de l’image zero-filled, perte L1, 30 époques.", "fastMRI baseline U-Net (4 levels, 32 channels, 7.76M parameters) that learns to remove artefacts from the zero-filled image, L1 loss, 30 epochs.") },
+      { t: b("Réseau déplié", "Unrolled network"), d: b("6 cascades qui reproduisent l’algorithme de gradient proximal : un pas de gradient exact sur le terme d’attache aux données, avec un pas appris, puis un petit U-Net sur les canaux réel et imaginaire (2,89 M paramètres), 10 époques.", "6 cascades that mirror the proximal-gradient algorithm: an exact gradient step on the data term, with a learned step size, then a small U-Net on the real and imaginary channels (2.89M parameters), 10 epochs.") },
+      { t: b("Protocole d’évaluation", "Evaluation protocol"), d: b("Séparation par volume (aucune fuite de patient), masques de test identiques pour toutes les méthodes, métriques NMSE / PSNR / SSIM par volume selon la convention fastMRI, hyperparamètres choisis sur la validation.", "Split by volume (no patient leakage), identical test masks for every method, NMSE / PSNR / SSIM per volume following the fastMRI convention, hyperparameters chosen on validation.") },
+    ],
+    code: [
+      {
+        lang: "python",
+        title: b("PyTorch · réseau déplié (models/unrolled.py)", "PyTorch · unrolled network (models/unrolled.py)"),
+        src: `def forward(self, masked_kspace, mask):
+    """masked_kspace: complex (B, H, W); mask: (B, 1, W) -> complex image (B, H, W)"""
+    x = adjoint_op(masked_kspace, mask)                  # zero-filled start
+    for k in range(self.num_cascades):
+        reg = self.regularisers[k % len(self.regularisers)]
+        # exact gradient of 1/2 ||A x - y||^2, with A = M F (the acquisition physics)
+        dc_grad = adjoint_op(forward_op(x, mask) - masked_kspace, mask)
+        x = x - self.step_sizes[k] * dc_grad - reg(x)    # learned step + learned prior
+    return x`,
+      },
+    ],
+    visuals: [
+      { file: "mrirecon_comparison_2.jpg", cap: b("Contraste PD : référence, zero-filling, TV-FISTA, U-Net, réseau déplié et cartes d’erreur", "PD contrast: reference, zero-filling, TV-FISTA, U-Net, unrolled network and error maps") },
+      { file: "mrirecon_comparison_0.jpg", cap: b("Contraste PD-FS (référence bruitée) : les réseaux retirent le repliement sans reproduire le bruit", "PD-FS contrast (noisy reference): the networks remove aliasing without copying the noise") },
+      { file: "mrirecon_comparison_1.jpg", cap: b("Second exemple PD-FS", "Second PD-FS example") },
+      { file: "mrirecon_learning_curves.png", cap: b("Courbes d’apprentissage : le réseau déplié dépasse le U-Net dès sa 2e époque", "Learning curves: the unrolled network beats the U-Net from its 2nd epoch") },
+      { file: "mrirecon_tv_tuning.png", cap: b("Choix de λ pour TV-FISTA sur la validation (PSNR et SSIM)", "Choosing λ for TV-FISTA on validation (PSNR and SSIM)") },
+    ],
+    findings: [
+      b("Le réseau déplié est le meilleur sur toutes les métriques : PSNR 31,76 dB, SSIM 0,721, NMSE 0,0315, contre 31,27 dB / 0,712 / 0,0335 pour le U-Net.", "The unrolled network is best on every metric: PSNR 31.76 dB, SSIM 0.721, NMSE 0.0315, vs 31.27 dB / 0.712 / 0.0335 for the U-Net."),
+      b("Il y parvient avec 2,7× moins de paramètres (2,89 M contre 7,76 M) et 3× moins d’époques, et dépasse le score final du U-Net dès sa deuxième époque : intégrer la physique rend l’apprentissage plus efficace.", "It gets there with 2.7× fewer parameters (2.89M vs 7.76M) and 3× fewer epochs, and beats the U-Net’s final score from its second epoch: building in the physics makes learning more efficient."),
+      b("Les deux réseaux gagnent 2,1 à 2,6 dB et environ 0,07 de SSIM sur le zero-filling, et suppriment la plupart des stries de repliement.", "Both networks gain 2.1 to 2.6 dB and about 0.07 SSIM over zero-filling, and remove most of the aliasing streaks."),
+      b("TV-FISTA améliore à peine le zero-filling (29,32 contre 29,14 dB) et fait baisser le SSIM : la régularisation constante par morceaux lisse la texture fine de l’os et du cartilage.", "TV-FISTA barely improves on zero-filling (29.32 vs 29.14 dB) and lowers SSIM: piecewise-constant regularisation smooths the fine texture of bone and cartilage."),
+      b("Les fortes variances viennent des deux contrastes : jusqu’à +5 dB sur les images PD, 22–25 dB pour toutes les méthodes sur les images PD-FS dont la référence est elle-même bruitée.", "The large variances come from the two contrasts: up to +5 dB on PD images, 22–25 dB for every method on PD-FS images, whose reference is itself noisy."),
+    ],
+    recs: [
+      b("Privilégier les architectures qui intègrent le modèle d’acquisition : meilleure qualité pour moins de paramètres et de données d’entraînement.", "Prefer architectures that build in the acquisition model: better quality with fewer parameters and less training data."),
+      b("Confirmer l’écart U-Net / réseau déplié par une comparaison appariée volume par volume (les métriques par volume sont déjà sauvegardées).", "Confirm the U-Net / unrolled gap with a paired per-volume comparison (per-volume metrics are already saved)."),
+      b("Tester d’autres facteurs d’accélération (8×), des masques équidistants et la robustesse aux changements de contraste.", "Test other acceleration factors (8×), equispaced masks and robustness to contrast changes."),
+      b("Explorer le plug-and-play FISTA avec le réseau entraîné comme débruiteur, et l’estimation d’incertitude.", "Explore plug-and-play FISTA with the trained network as denoiser, and uncertainty estimation."),
+    ],
+    impl: {
+      note: b(
+        "Paquet Python installable (src/mrirecon), configurations YAML surchargeables en ligne de commande, entraînement reprenable (--resume), tests pytest (vérification des adjoints, TV, formes, reprise) et un test de bout en bout sur données synthétiques. L’évaluation donne des métriques identiques sur CPU et GPU.",
+        "Installable Python package (src/mrirecon), YAML configs that can be overridden from the command line, resumable training (--resume), pytest tests (adjoint checks, TV, shapes, resume) and an end-to-end run on synthetic data. Evaluation gives identical metrics on CPU and GPU."
+      ),
+      run: `git clone https://github.com/BrokerRecord/mri-reconstruction.git
+cd mri-reconstruction
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install -e .
+pytest                                   # ~1 min on synthetic data
+
+# fastMRI knee single-coil val data in data/, then:
+python scripts/split_data.py --data-root data/singlecoil_val --out data/splits.json
+python scripts/tune_tv.py --config configs/evaluate.yaml --lams 0.001 0.003 0.005 0.01 0.02
+python scripts/train.py --config configs/unet.yaml
+python scripts/train.py --config configs/unrolled.yaml
+python scripts/evaluate.py --config configs/evaluate.yaml`,
+      files: ["src/mrirecon/fft.py · masks.py · classical.py", "src/mrirecon/models/unet.py · unrolled.py", "scripts/train.py · evaluate.py · tune_tv.py", "configs/*.yaml", "tests/"],
+    },
   },
 
   /* ───────────────────────── AI & ML ───────────────────────── */

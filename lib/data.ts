@@ -12,6 +12,10 @@ export const skills: Group[] = [
   { fr: "Ingénierie & outils", en: "Engineering & tools", items: [["Airflow","↻"],["Docker","▣"],["Git","git"],["GitHub Actions","github"],["pytest","✓"],["Firebase","firebase"],["React · TypeScript","react"]] },
 ];
 export const certs = [
+  { name: "Excel Fundamentals", org: "Coddy", date: "2026-12-17", img: "/certs/coddy-excel.jpg" },
+  { name: "Python Logic & Flow", org: "Coddy", date: "2026-12-04", img: "/certs/coddy-python-logic.jpg" },
+  { name: "Python Fundamentals", org: "Coddy", date: "2026-11-26", img: "/certs/coddy-python.jpg" },
+  { name: "SQLite Fundamentals", org: "Coddy", date: "2026-11-23", img: "/certs/coddy-sqlite.jpg" },
   { name: "Data Fundamentals", org: "IBM SkillsBuild", date: "2026-10-28", img: "/certs/ibm-data-fundamentals.jpg" },
   { name: "Python", org: "Kaggle", date: "2024-02-19", img: "/certs/python.jpg" },
   { name: "Intro to Machine Learning", org: "Kaggle", date: "2024-02-22", img: "/certs/intro-ml.jpg" },

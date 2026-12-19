@@ -301,6 +301,11 @@ function Certs({ lang }: { lang: Lang }) {
     <section className="w block" id="certs">
       <p className="eyebrow mono">{fr ? "// certifications" : "// certifications"}</p>
       <h2>{fr ? "Certifications" : "Certifications"}</h2>
+      <p className="sub">
+        {fr
+          ? `${certs.length} certifications obtenues : SQL, Python et Excel (Coddy), Data Fundamentals (IBM) et machine learning (Kaggle). Cliquez pour agrandir.`
+          : `${certs.length} certifications earned: SQL, Python and Excel (Coddy), Data Fundamentals (IBM) and machine learning (Kaggle). Click to enlarge.`}
+      </p>
       <div className="cert-grid">
         {certs.map((c, i) => (
           <button key={c.name} className="cert" onClick={() => setZ(i)} aria-label={`${c.name} – ${c.org}`}>

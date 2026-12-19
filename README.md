@@ -1,42 +1,37 @@
-# Personal Portfolio — Awa Mbaye
+# Portfolio — Awa Mbaye
 
-My personal portfolio website showcasing my background, technical skills, research experience, and projects in **Artificial Intelligence, Data Science, Software Development, and Applied Mathematics**.
+Source of [awambaye.com](https://awambaye.com): my portfolio as a junior **Data Analyst / data engineer** (SQL · Python · Power BI · statistics), with dedicated sections for AI, medical imaging and research. Bilingual (FR / EN).
 
-🌐 **Live Website:** [awambaye.com](https://awambaye.com/)
+## Site structure
 
-## Tech Stack
+| URL | Content |
+| --- | --- |
+| `/` | General portfolio: profile, experience, education, skills, certifications, contact |
+| `/data-analytics/` | Data Analytics case studies + Data Analyst resume |
+| `/ai/` | Machine learning and computer vision |
+| `/medical-imaging/` | MRI denoising research (POSTECH) |
+| `/research/` | Fourier analysis, heat equation, experimental methods |
+| `/<section>/<project>/` | One case study |
+| `/projects/` | Every project; old `/projects/<slug>/` links redirect to the new URLs |
 
-- **Next.js** — React framework
-- **TypeScript** — Type-safe development
-- **Tailwind CSS** — Responsive styling
-- **React** — Reusable UI components
+Every case study follows the same 7 sections: **business problem → dataset → methodology (SQL, cleaning, transformations) → visualizations (Power BI screenshots) → key findings → business recommendations → technical implementation (repo + how to reproduce)**.
 
-## Features
+## Editing content
 
-- Modern, responsive, minimalist design
-- Bilingual support (English and French)
-- Dedicated project pages with images and technical details
-- Research experience and educational background
-- Downloadable resume
-- GitHub and LinkedIn integration
+All project content lives in [`lib/cases.ts`](lib/cases.ts) (sections in `hubs`, case studies in `cases`, each text as `b("français", "English")`). Screenshots go in `public/projects/`. Skills and certifications are in [`lib/data.ts`](lib/data.ts); profile and experience cards in [`components/Home.tsx`](components/Home.tsx). Theme colours are CSS variables at the top of [`app/globals.css`](app/globals.css) (`--acc` is the brown accent).
 
-## Getting Started
+## Tech stack
 
-Clone the repository and install the dependencies:
+Next.js 15 (static export), React 19, TypeScript, plain CSS. No UI library; code blocks use a small built-in highlighter.
 
 ```bash
-git clone https://github.com/BrokerRecord/BrokerRecord.dev.git
-cd BrokerRecord.dev
 npm install
-npm run dev
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
 ```
-
-Open http://localhost:3000 in your browser.
 
 ## Contact
 
-- **Portfolio:** https://awambaye.com/
-- **LinkedIn:** https://www.linkedin.com/in/awa-mbaye-4930a328b/
-- **GitHub:** https://github.com/BrokerRecord
-
----
+- Email: awambayelsed@gmail.com
+- LinkedIn: https://www.linkedin.com/in/awa-mbaye-4930a328b/
+- GitHub: https://github.com/BrokerRecord

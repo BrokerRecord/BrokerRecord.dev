@@ -6,6 +6,7 @@ import { certs, inProgress, skills } from "@/lib/data";
 import { useLang } from "@/lib/i18n";
 import { b, type L, type Lang } from "@/lib/types";
 import { CaseCard } from "./HubPage";
+import { resumePdf } from "@/lib/resume";
 import { EMAIL, GITHUB, LINKEDIN, Lightbox, Page } from "./Site";
 
 const fmt = (d: string, lang: Lang) => new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" }).format(new Date(d));
@@ -30,7 +31,8 @@ function Hero({ lang }: { lang: Lang }) {
           </p>
           <div className="cta">
             <Link className="btn btn-primary" href="/data-analytics/">{fr ? "Portfolio Data Analytics" : "Data Analytics portfolio"} →</Link>
-            <a className="btn" href="/Awa_Mbaye_CV_Data_Analyst.pdf" download>↓ {fr ? "CV (PDF)" : "Resume (PDF)"}</a>
+            <Link className="btn" href="/resume/">{fr ? "Voir mon CV" : "View my resume"}</Link>
+            <a className="btn" href={resumePdf[lang]} download>↓ PDF {fr ? "FR" : "EN"}</a>
           </div>
           <dl className="hero-stats">
             <div><dt>4</dt><dd>{fr ? "études de cas data" : "data case studies"}</dd></div>
@@ -153,12 +155,13 @@ const experience: Exp[] = [
       "In a team of 3, we built a research app (EMA project) and analysed the data of a pilot study on cognitive inhibition."
     ),
     bullets: [
+      b("Développement en React Native des tâches Stroop et Go/NoGo (chronométrage à la milliseconde) et des questionnaires ; données enregistrées dans Firebase et exportées en Excel.", "Built the Stroop and Go/NoGo tasks (millisecond timing) and the questionnaires in React Native; data saved to Firebase and exported to Excel."),
       b("Nettoyage et structuration des données de 13 participants, statistiques sous R (tests t appariés, régressions, ACP).", "Cleaned and structured data from 13 participants; statistics in R (paired t-tests, regressions, PCA)."),
       b("Écart significatif du taux d’erreur entre les deux tâches : 2,96 % contre 5,5 % (p < 0,001).", "Significant gap in error rate between the two tasks: 2.96% vs 5.5% (p < 0.001)."),
-      b("Collecte via une application React Native / Firebase, jugée utilisable à 5,7/7 ; rapport final de 47 pages.", "Data collected with a React Native / Firebase app rated 5.7/7 for usability; 47-page final report."),
+      b("Application jugée utilisable à 5,7/7 par les participants (CSUQ) ; rapport final de 47 pages.", "Participants rated the app 5.7/7 for usability (CSUQ); 47-page final report."),
     ],
     metrics: [b("p < 0,001", "p < 0.001"), b("CSUQ 5,7 / 7", "CSUQ 5.7 / 7")],
-    tags: ["R", "Statistiques", "React Native", "Firebase"],
+    tags: ["React Native", "JavaScript", "Firebase", "R", "Statistiques"],
     href: "/data-analytics/ema-sens/",
   },
 ];
@@ -337,7 +340,7 @@ function Contact({ lang }: { lang: Lang }) {
         <a className="btn btn-primary" href={`mailto:${EMAIL}`}>{fr ? "M’écrire" : "Email me"}</a>
         <a className="btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a className="btn" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a className="btn" href="/Awa_Mbaye_CV_Data_Analyst.pdf" download>↓ CV</a>
+        <Link className="btn" href="/resume/">{fr ? "CV (FR / EN)" : "Resume (FR / EN)"}</Link>
       </div>
     </section>
   );

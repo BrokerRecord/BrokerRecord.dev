@@ -4,6 +4,7 @@ import { caseBySlug, caseHref, hubById, hubs, sectionLabels, type Case } from "@
 import { useLang } from "@/lib/i18n";
 import { num, type Lang } from "@/lib/types";
 import { logo } from "@/lib/data";
+import { resumePdf } from "@/lib/resume";
 import { EMAIL, Page } from "./Site";
 
 const cover = (c: Case) => (c.cover ? `/projects/${c.cover}` : logo(c.slug));
@@ -51,7 +52,8 @@ export function HubPage({ id }: { id: string }) {
           <p className="lead">{hub.intro[lang]}</p>
           {isData && (
             <div className="cta">
-              <a className="btn btn-primary" href="/Awa_Mbaye_CV_Data_Analyst.pdf" download>↓ {fr ? "CV Data Analyst (PDF)" : "Data Analyst resume (PDF)"}</a>
+              <a className="btn btn-primary" href={resumePdf[lang]} download>↓ {fr ? "CV Data Analyst (PDF, FR)" : "Data Analyst resume (PDF, EN)"}</a>
+              <Link className="btn" href="/resume/">{fr ? "CV en ligne · FR / EN" : "Resume online · FR / EN"}</Link>
               <a className="btn" href={`mailto:${EMAIL}`}>{fr ? "Me contacter" : "Get in touch"}</a>
             </div>
           )}

@@ -13,6 +13,7 @@ export function Header({ lang, setLang, current }: { lang: Lang; setLang: (l: La
   const links: [string, string][] = [
     ...hubs.map((h) => [`/${h.id}/`, h.short[lang]] as [string, string]),
     ["/#path", lang === "fr" ? "Parcours" : "About"],
+    ["/resume/", "CV"],
     ["/#contact", "Contact"],
   ];
   return (
@@ -23,7 +24,7 @@ export function Header({ lang, setLang, current }: { lang: Lang; setLang: (l: La
         </Link>
         <nav className={menu ? "nav-open" : ""} aria-label={lang === "fr" ? "Navigation principale" : "Main navigation"}>
           {links.map(([href, label]) => (
-            <Link key={href} href={href} aria-current={current && href.startsWith(`/${current}/`) ? "page" : undefined} onClick={() => setMenu(false)}>
+            <Link key={href} href={href} aria-current={current && href === `/${current}/` ? "page" : undefined} onClick={() => setMenu(false)}>
               {label}
             </Link>
           ))}

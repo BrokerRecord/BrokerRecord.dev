@@ -12,6 +12,7 @@ export const skills: Group[] = [
   { fr: "Ingénierie & outils", en: "Engineering & tools", items: [["Airflow","↻"],["Docker","▣"],["Git","git"],["GitHub Actions","github"],["pytest","✓"],["Firebase","firebase"],["React · TypeScript","react"]] },
 ];
 export const certs = [
+  { name: "Data Analysis with Python (≈ 300 h)", org: "freeCodeCamp", date: "2025-10-10", img: "/certs/freecodecamp-data-analysis-python.jpg" },
   { name: "Excel Fundamentals", org: "Coddy", date: "2026-12-17", img: "/certs/coddy-excel.jpg" },
   { name: "Python Logic & Flow", org: "Coddy", date: "2026-12-04", img: "/certs/coddy-python-logic.jpg" },
   { name: "Python Fundamentals", org: "Coddy", date: "2026-11-26", img: "/certs/coddy-python.jpg" },

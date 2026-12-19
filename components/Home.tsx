@@ -303,8 +303,8 @@ function Certs({ lang }: { lang: Lang }) {
       <h2>{fr ? "Certifications" : "Certifications"}</h2>
       <p className="sub">
         {fr
-          ? `${certs.length} certifications obtenues : SQL, Python et Excel (Coddy), Data Fundamentals (IBM) et machine learning (Kaggle). Cliquez pour agrandir.`
-          : `${certs.length} certifications earned: SQL, Python and Excel (Coddy), Data Fundamentals (IBM) and machine learning (Kaggle). Click to enlarge.`}
+          ? `${certs.length} certifications obtenues, dont Data Analysis with Python (freeCodeCamp, environ 300 heures) : SQL, Python et Excel (Coddy), Data Fundamentals (IBM) et machine learning (Kaggle). Cliquez pour agrandir.`
+          : `${certs.length} certifications earned, including Data Analysis with Python (freeCodeCamp, about 300 hours): SQL, Python and Excel (Coddy), Data Fundamentals (IBM) and machine learning (Kaggle). Click to enlarge.`}
       </p>
       <div className="cert-grid">
         {certs.map((c, i) => (

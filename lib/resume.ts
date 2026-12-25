@@ -70,7 +70,7 @@ export const resume: Record<Lang, Resume> = {
     ],
     experience: [
       {
-        title: "Stage de fin d’études – Développement et IA : débruitage d’images IRM",
+        title: "Stagiaire en machine learning – analyse d’images IRM",
         when: "Janv. – juil. 2025",
         sub: "POSTECH, département de mathématiques – Pohang, Corée du Sud (26 semaines)",
         bullets: [
@@ -79,7 +79,7 @@ export const resume: Record<Lang, Resume> = {
         ],
       },
       {
-        title: "Stage – Application mobile et analyse de données (projet EMA)",
+        title: "Stagiaire data analyst – projet e-santé(EMA)",
         when: "Mai – juil. 2024",
         sub: "IMS Bordeaux (CNRS / Université de Bordeaux), avec l’ENSC – Bordeaux, équipe de 3",
         bullets: [
@@ -160,7 +160,7 @@ export const resume: Record<Lang, Resume> = {
     ],
     experience: [
       {
-        title: "Final-year internship – Development & AI: MRI image denoising",
+        title: "ML Engineer(Computer Vision focused) Intern",
         when: "Jan – Jul 2025",
         sub: "POSTECH, Department of Mathematics – Pohang, South Korea (26 weeks)",
         bullets: [
@@ -169,7 +169,7 @@ export const resume: Record<Lang, Resume> = {
         ],
       },
       {
-        title: "Internship – Mobile app and data analysis (EMA project)",
+        title: "Applied Data Analyst Intern",
         when: "May – Jul 2024",
         sub: "IMS Bordeaux (CNRS / University of Bordeaux), with ENSC – Bordeaux, team of 3",
         bullets: [

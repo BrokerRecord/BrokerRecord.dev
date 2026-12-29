@@ -70,7 +70,7 @@ export const resume: Record<Lang, Resume> = {
     ],
     experience: [
       {
-        title: "Stagiaire en machine learning – analyse d’images IRM",
+        title: "Stagiaire ML Engineer – vision par ordinateur (débruitage d’images IRM)",
         when: "Janv. – juil. 2025",
         sub: "POSTECH, département de mathématiques – Pohang, Corée du Sud (26 semaines)",
         bullets: [
@@ -79,7 +79,7 @@ export const resume: Record<Lang, Resume> = {
         ],
       },
       {
-        title: "Stagiaire data analyst – projet e-santé(EMA)",
+        title: "Stagiaire Data Analyst appliquée – projet de recherche EMA-SENS",
         when: "Mai – juil. 2024",
         sub: "IMS Bordeaux (CNRS / Université de Bordeaux), avec l’ENSC – Bordeaux, équipe de 3",
         bullets: [
@@ -160,16 +160,16 @@ export const resume: Record<Lang, Resume> = {
     ],
     experience: [
       {
-        title: "ML Engineer(Computer Vision focused) Intern",
+        title: "ML Engineer Intern – Computer Vision (MRI image denoising)",
         when: "Jan – Jul 2025",
         sub: "POSTECH, Department of Mathematics – Pohang, South Korea (26 weeks)",
         bullets: [
-          "Compared three methods on separate datasets (PSNR, SSIM, MAE): 30.22 dB for the hybrid model vs 29.72 and 28.31 dB.",
+          "Compared three methods on separate test sets (PSNR, SSIM, MAE): 30.22 dB for the hybrid model vs 29.72 and 28.31 dB.",
           "Measured computation time (0.8 s vs 12.5 s per image); built a PyQt5 app to export results; 36-page report presented to the team.",
         ],
       },
       {
-        title: "Applied Data Analyst Intern",
+        title: "Applied Data Analyst Intern – EMA-SENS research project",
         when: "May – Jul 2024",
         sub: "IMS Bordeaux (CNRS / University of Bordeaux), with ENSC – Bordeaux, team of 3",
         bullets: [

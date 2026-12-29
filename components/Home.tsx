@@ -130,7 +130,7 @@ const experience: Exp[] = [
     dates: b("janv. – juil. 2025 · 26 sem.", "Jan – Jul 2025 · 26 weeks"),
     org: "POSTECH",
     place: b("Pohang, Corée du Sud", "Pohang, South Korea"),
-    title: b("Stage de fin d’études · Développement et IA", "Final-year internship · Development & AI"),
+    title: b("Stagiaire ML Engineer · Vision par ordinateur", "ML Engineer Intern · Computer Vision"),
     summary: b(
       "Au département de mathématiques, j’ai conçu et évalué des méthodes de débruitage d’images IRM, de l’expérimentation jusqu’à l’outil livré à l’équipe.",
       "In the mathematics department, I designed and evaluated MRI denoising methods, from experiments to a tool delivered to the team."
@@ -149,7 +149,7 @@ const experience: Exp[] = [
     dates: b("mai – juil. 2024", "May – Jul 2024"),
     org: "IMS Bordeaux · CNRS",
     place: b("Bordeaux, France", "Bordeaux, France"),
-    title: b("Stage · Application mobile et analyse de données", "Internship · Mobile app & data analysis"),
+    title: b("Stagiaire Data Analyst appliquée", "Applied Data Analyst Intern"),
     summary: b(
       "En équipe de 3, nous avons construit une application de recherche (projet EMA) puis analysé les données d’une étude pilote sur l’inhibition cognitive.",
       "In a team of 3, we built a research app (EMA project) and analysed the data of a pilot study on cognitive inhibition."

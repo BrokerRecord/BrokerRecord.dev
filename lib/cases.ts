@@ -450,8 +450,8 @@ jupyter notebook   # 01_data_cleaning → 02_demand_forecasting
     slug: "ema-sens",
     hub: "data-analytics",
     year: "2024",
-    title: b("Stagiaire data analyst – projet e-santé", "Applied Data Analyst Intern"),
-    kicker: b("Stage IMS Bordeaux · React Native · R", "IMS Bordeaux internship · React Native · R"),
+    title: b("EMA-SENS : application mobile et analyse de données", "EMA-SENS: mobile app & data analysis"),
+    kicker: b("Stage Data Analyst appliquée · IMS Bordeaux · R", "Applied Data Analyst internship · IMS Bordeaux · R"),
     summary: b(
       "Du développement à l’analyse : une application mobile React Native / Firebase qui administre des tâches cognitives et des questionnaires et enregistre chaque réponse, puis la chaîne de données et les analyses statistiques sous R qui ont transformé ces enregistrements en résultats.",
       "From development to analysis: a React Native / Firebase mobile app that runs cognitive tasks and questionnaires and logs every response, then the data pipeline and R statistics that turned those logs into results."
@@ -542,8 +542,8 @@ summary(lin); summary(quad)`,
     slug: "mri-denoising",
     hub: "medical-imaging",
     year: "2025",
-    title: b("Stagiaire en machine learning – analyse d’images IRM", "ML Engineer(Computer Vision focused)"),
-    kicker: b("Stage de fin d’études · POSTECH", "Final-year internship · POSTECH"),
+    title: b("Débruitage d’IRM : BM3D + DnCNN", "MRI denoising: BM3D + DnCNN"),
+    kicker: b("Stage ML Engineer, vision par ordinateur · POSTECH", "ML Engineer internship, computer vision · POSTECH"),
     summary: b(
       "Comparaison d’une méthode classique (BM3D), d’un réseau de neurones (DnCNN) et d’une approche hybride pondérée pour réduire le bruit des images IRM, avec une application PyQt5 pour visualiser et exporter les résultats.",
       "Comparison of a classical method (BM3D), a neural network (DnCNN) and a weighted hybrid approach for reducing MRI noise, with a PyQt5 app to view and export results."
